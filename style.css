@@ -195,7 +195,7 @@ main { flex: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: 48p
 .bot-head h3 { font-size: clamp(26px, 4vw, 36px); margin: 4px 0 10px; }
 .bot-head p { margin: 0; max-width: 64ch; }
 .bot-id { display: flex; gap: 18px; align-items: flex-start; }
-.bot-id img { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--line); flex: none; }
+.bot-id img { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg2); object-fit: cover; flex: none; }
 .online { color: var(--ok); }
 .sub { font-size: 16px; margin: 28px 0 10px; }
 
