@@ -3,313 +3,473 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#e9efff">
-  <meta name="description" content="Skidrow — modelagem em Blender, design gráfico, game design e interfaces para Roblox.">
-  <title>Skidrow — Designer & Criador 3D</title>
-  <!-- Aplica o tema antes de pintar a página, para não piscar. -->
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="SKIDZZ — desenvolvedor no Roblox Studio, modelagem 3D e bots para Discord.">
+  <title>SKIDZZ — Roblox dev &amp; bots</title>
+  <!-- Aplica o tema salvo antes de pintar a página, para não piscar. -->
   <script>
     (function () {
+      var themes = ['branco', 'cinza', 'azulado', 'cinzento'];
       var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      try { saved = localStorage.getItem('skidzz-theme'); } catch (e) {}
+      if (themes.indexOf(saved) === -1) {
+        saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'branco' : 'cinzento';
+      }
+      document.documentElement.dataset.theme = saved;
+      document.documentElement.classList.add('js');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Michroma&family=Silkscreen:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=UnifrakturMaguntia&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="header">
-    <a class="logo" href="#inicio" aria-label="Skidrow, início">skidrow<span>®</span></a>
-    <nav id="menu" aria-label="Navegação principal">
-      <a href="#sobre">Sobre</a>
-      <a href="#habilidades">Habilidades</a>
-      <a href="#experiencia">Experiência</a>
-      <a href="#lizzard-bot">Lizzard BOT</a>
-      <a href="#exploracoes">Explorações</a>
+  <a class="skip" href="#conteudo">pular para o conteúdo</a>
+
+  <header class="bar">
+    <a class="brand" href="#inicio" aria-label="SKIDZZ, início">
+      <span class="brand-mark">Skidzz</span>
+      <span class="brand-path" aria-hidden="true">~/portfolio</span>
+    </a>
+
+    <nav class="tabs" aria-label="Seções">
+      <a href="#inicio" data-tab="inicio">inicio</a>
+      <a href="#roblox" data-tab="roblox">roblox</a>
+      <a href="#bots" data-tab="bots">bots</a>
+      <a href="#avatar" data-tab="avatar">avatar</a>
+      <a href="#contato" data-tab="contato">contato</a>
     </nav>
-    <div class="header-actions">
-      <button class="theme-toggle" type="button" aria-label="Mudar para o tema escuro">
-        <span class="icon-moon" aria-hidden="true">☾</span>
-        <span class="icon-sun" aria-hidden="true">☀</span>
-      </button>
-      <a class="header-cta" href="#contato">Vamos criar <span aria-hidden="true">✦</span></a>
-      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+
+    <div class="themes" role="radiogroup" aria-label="Tema">
+      <button type="button" role="radio" data-theme-pick="branco" aria-checked="false" title="Branco"><span class="sw sw-branco"></span><span class="visually-hidden">Branco</span></button>
+      <button type="button" role="radio" data-theme-pick="cinza" aria-checked="false" title="Cinza"><span class="sw sw-cinza"></span><span class="visually-hidden">Cinza</span></button>
+      <button type="button" role="radio" data-theme-pick="azulado" aria-checked="false" title="Escuro azulado"><span class="sw sw-azulado"></span><span class="visually-hidden">Escuro azulado</span></button>
+      <button type="button" role="radio" data-theme-pick="cinzento" aria-checked="false" title="Escuro cinzento"><span class="sw sw-cinzento"></span><span class="visually-hidden">Escuro cinzento</span></button>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> DESIGN, DIMENSÃO & EXPERIÊNCIA</p>
-        <h1><span class="chrome">Ideias fora<br>da</span> <span class="outline">caixa.</span><span class="hero-star" aria-hidden="true">✦</span></h1>
-        <p class="hero-description">Sou <strong>Skidrow</strong>. Transformo ideias em universos visuais — da primeira forma em 3D à interface que dá vida ao jogo.</p>
-        <a class="button" href="#exploracoes">Explore meu universo <span aria-hidden="true">↗</span></a>
-        <div class="hero-tags"><span>BLENDER</span><span>DESIGN</span><span>ROBLOX</span></div>
-      </div>
+  <main id="conteudo">
 
-      <div class="window hero-art" role="img" aria-label="Composição abstrata tridimensional de um anel cromado e formas geométricas">
-        <div class="titlebar" aria-hidden="true"><span>creative_space.exe</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-        <div class="stage" aria-hidden="true">
-          <div class="art-grid"></div>
-          <div class="art-label">SK / CREATIVE SPACE <span>001</span></div>
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="chrome-ring"></div>
-          <div class="floating-cube"></div>
-          <div class="small-sphere"></div>
-          <span class="sparkle s1">✦</span>
-          <span class="sparkle s2">✦</span>
-          <span class="sparkle s3">✧</span>
-          <div class="art-caption"><span>IDEIAS GANHAM FORMA.</span><span>↗</span></div>
+    <!-- ============ INÍCIO ============ -->
+    <section class="view" id="inicio" data-view="inicio" aria-labelledby="inicio-title">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="prompt"><span class="ps1">skidzz@portfolio:~$</span> <span class="typed" data-type="whoami">whoami</span><span class="caret" aria-hidden="true"></span></p>
+          <h1 id="inicio-title" class="wordmark">Skidzz</h1>
+          <p class="lead">Desenvolvedor no Roblox Studio, modelador 3D e criador de bots para Discord.
+            <span class="dim">Também me chamam de Leandro.</span></p>
+
+          <p class="prompt"><span class="ps1">$</span> cat stack.txt</p>
+          <ul class="chips" aria-label="Ferramentas">
+            <li>Roblox Studio</li><li>Luau</li><li>Rojo</li><li>Blender</li>
+            <li>UI / GUI</li><li>Node.js</li><li>discord.js</li><li>Open Cloud</li><li>Vibe coding</li>
+          </ul>
+
+          <p class="prompt"><span class="ps1">$</span> ls ~/</p>
+          <ul class="ls">
+            <li><a href="#roblox">roblox/</a><span class="dim">mapas, sistemas, modelagem, interfaces</span></li>
+            <li><a href="#bots">bots/</a><span class="dim">Junin BOT e Lizzard BOT</span></li>
+            <li><a href="#avatar">avatar/</a><span class="dim">meu perfil no Roblox</span></li>
+            <li><a href="#contato">contato/</a><span class="dim">discord, servidores e email</span></li>
+          </ul>
         </div>
-      </div>
 
-      <div class="hero-bottom"><span>CRIATIVIDADE EM TODAS AS DIMENSÕES</span><a href="#sobre">ROLE PARA EXPLORAR ↓</a></div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-group">3D MODELING <span>✦</span> GRAPHIC DESIGN <span>✦</span> GAME DESIGN <span>✦</span> UI DESIGN <span>✦</span></div>
-        <div class="marquee-group">3D MODELING <span>✦</span> GRAPHIC DESIGN <span>✦</span> GAME DESIGN <span>✦</span> UI DESIGN <span>✦</span></div>
-        <div class="marquee-group">3D MODELING <span>✦</span> GRAPHIC DESIGN <span>✦</span> GAME DESIGN <span>✦</span> UI DESIGN <span>✦</span></div>
-        <div class="marquee-group">3D MODELING <span>✦</span> GRAPHIC DESIGN <span>✦</span> GAME DESIGN <span>✦</span> UI DESIGN <span>✦</span></div>
-      </div>
-    </div>
-
-    <section class="about section" id="sobre">
-      <div>
-        <p class="eyebrow">01 / SOBRE MIM</p>
-        <h2>Um criador.<br><span class="muted">Muitas possibilidades.</span></h2>
-        <figure class="window profile-photo">
-          <div class="titlebar" aria-hidden="true"><span>skidrow.jpg</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="profile-visual">
-            <img src="transferir.png" alt="Skidrow usando óculos de sol ao pôr do sol" width="522" height="532" loading="lazy" decoding="async">
-            <span class="profile-symbol" aria-hidden="true">✦</span>
+        <figure class="pfp">
+          <div class="pfp-frame">
+            <img src="assets/skidzz/pfp.jpg" alt="Foto de perfil do Discord de SKIDZZ, em preto e branco: boné, óculos escuros e moletom, em frente a uma porta cheia de adesivos" width="736" height="736" decoding="async">
+            <span class="scan" aria-hidden="true"></span>
           </div>
-          <figcaption>SKIDROW <span>CRIADOR & DESIGNER</span></figcaption>
+          <figcaption><span>pfp.jpg</span><span>736×736 · b/w</span></figcaption>
+          <ul class="stickers" aria-hidden="true">
+            <li class="st st1">SKIDZZ GANG</li>
+            <li class="st st2">built in<br>luau</li>
+            <li class="st st3">make roblox<br>great again</li>
+          </ul>
         </figure>
       </div>
-      <div class="about-copy">
-        <p>Meu nome é Skidrow. Minha criatividade vive entre o design e os mundos digitais. Trabalho com modelagem em Blender, design gráfico e criação de experiências no Roblox.</p>
-        <p class="muted">Gosto de conectar forma, identidade e interação. Um objeto, uma composição ou uma interface: cada detalhe é uma oportunidade de tornar uma ideia mais interessante.</p>
-        <div class="signature">Skidrow<span aria-hidden="true">✦</span></div>
-      </div>
+
+      <dl class="stats">
+        <div><dt>1</dt><dd>jogo próprio no Roblox</dd></div>
+        <div><dt>2</dt><dd>bots de Discord no ar</dd></div>
+        <div><dt>4</dt><dd>comunidades no Discord</dd></div>
+        <div><dt>∞</dt><dd>ideias na fila</dd></div>
+      </dl>
     </section>
 
-    <section class="section skills" id="habilidades">
-      <div class="section-heading">
-        <div><p class="eyebrow">02 / O QUE EU CRIO</p><h2>Da ideia à experiência<span class="accent">.</span></h2></div>
-        <p class="muted">Cinco áreas. Uma visão criativa.</p>
-      </div>
-      <div class="skill-grid">
-        <article class="window skill-card">
-          <div class="titlebar" aria-hidden="true"><span>01 · modelagem.blend</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="skill-body">
-            <div class="skill-icon" aria-hidden="true">◇</div>
-            <h3>Modelagem 3D</h3>
-            <p>Objetos, cenários e formas com personalidade. Modelagem em Blender para dar dimensão às ideias.</p>
-            <span class="skill-tool">BLENDER <span aria-hidden="true">↗</span></span>
-          </div>
-        </article>
-        <article class="window skill-card">
-          <div class="titlebar" aria-hidden="true"><span>02 · design.psd</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="skill-body">
-            <div class="skill-icon" aria-hidden="true">✳</div>
-            <h3>Design gráfico</h3>
-            <p>Composições visuais que comunicam. Cor, tipografia e identidade trabalhando juntas.</p>
-            <span class="skill-tool">IDENTIDADE VISUAL <span aria-hidden="true">↗</span></span>
-          </div>
-        </article>
-        <article class="window skill-card">
-          <div class="titlebar" aria-hidden="true"><span>03 · game.rbxl</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="skill-body">
-            <div class="skill-icon" aria-hidden="true">▧</div>
-            <h3>Game design</h3>
-            <p>Ideias para experiências no Roblox. Conceitos de jogo, ambientes e interação pensados para jogadores.</p>
-            <span class="skill-tool">ROBLOX <span aria-hidden="true">↗</span></span>
-          </div>
-        </article>
-        <article class="window skill-card">
-          <div class="titlebar" aria-hidden="true"><span>04 · interface.ui</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="skill-body">
-            <div class="skill-icon" aria-hidden="true">⊞</div>
-            <h3>Interfaces</h3>
-            <p>Interfaces para Roblox com hierarquia visual, clareza e um estilo que faz parte do universo do jogo.</p>
-            <span class="skill-tool">ROBLOX UI <span aria-hidden="true">↗</span></span>
-          </div>
-        </article>
-        <article class="window skill-card">
-          <div class="titlebar" aria-hidden="true"><span>05 · vibe.js</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="skill-body">
-            <div class="skill-icon skill-icon-code" aria-hidden="true">{ }</div>
-            <h3>Vibe Coding</h3>
-            <p>Ideias que viram ferramentas com IA. Descrevo o que quero, ajusto junto com a IA e chego a código funcionando, como o Lizzard BOT e este portfólio.</p>
-            <span class="skill-tool">IA + CÓDIGO <span aria-hidden="true">↗</span></span>
-          </div>
-        </article>
-      </div>
-    </section>
+    <!-- ============ ROBLOX ============ -->
+    <section class="view" id="roblox" data-view="roblox" aria-labelledby="roblox-title">
+      <header class="view-head">
+        <p class="prompt"><span class="ps1">skidzz@portfolio:~$</span> cd roblox &amp;&amp; ls</p>
+        <h2 id="roblox-title">roblox/</h2>
+        <p class="dim">O que eu construo no Roblox Studio: jogos, mapas, sistemas em Luau, modelos 3D e interfaces.</p>
+      </header>
 
-    <section class="section experience" id="experiencia" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">03 / EXPERIÊNCIA</p><h2 id="experience-title">Criatividade em projetos reais<span class="accent">.</span></h2></div>
-        <p class="muted">Minha trajetória no universo Roblox.</p>
+      <div class="filters" role="group" aria-label="Filtrar trabalhos do Roblox">
+        <button type="button" data-filter="all" aria-pressed="true">*</button>
+        <button type="button" data-filter="projetos" aria-pressed="false">projetos/</button>
+        <button type="button" data-filter="mapas" aria-pressed="false">mapas/</button>
+        <button type="button" data-filter="sistemas" aria-pressed="false">sistemas/</button>
+        <button type="button" data-filter="modelagem" aria-pressed="false">modelagem/</button>
+        <button type="button" data-filter="interfaces" aria-pressed="false">interfaces/</button>
       </div>
-      <article class="window experience-card">
-        <div class="titlebar" aria-hidden="true"><span>trajetoria.log</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-        <div class="experience-grid">
-          <div class="experience-company">
-            <p class="eyebrow">TRAJETÓRIA PROFISSIONAL</p>
-            <h3>Unlimited<span class="company-transition" aria-hidden="true">↓</span><span class="company-successor">Uncover Studios</span></h3>
-            <p>Atuei na Unlimited, que deu início ao projeto SPORTV Land e posteriormente se tornou Uncover Studios.</p>
-            <p class="experience-management">Na época da minha passagem, a empresa era gerida por Anderson Nunes.</p>
-          </div>
-          <div class="experience-project">
-            <div class="experience-project-top"><span class="experience-label">PROJETO / ROBLOX</span><span class="experience-emblem" aria-hidden="true">✦</span></div>
-            <h3>SPORTV Land</h3>
-            <p class="experience-subtitle">Futebol brasileiro em um universo digital.</p>
-            <p>Contribuí para a experiência SPORTV Land no Roblox, um projeto ligado à marca sportv, da Globo, trabalhando em diferentes frentes da criação visual.</p>
-            <h4>Minhas contribuições</h4>
-            <ul class="experience-contributions">
-              <li>Design gráfico</li>
-              <li>Modelagem 3D</li>
-              <li>Animações</li>
-              <li>Criação de partes da interface</li>
-            </ul>
-            <a class="experience-link" href="https://www.roblox.com/pt/games/11512530631/sportvland-futebol-brasileiro" target="_blank" rel="noopener noreferrer">Conheça a SPORTV Land no Roblox <span aria-hidden="true">↗</span><span class="visually-hidden"> (abre em nova aba)</span></a>
-          </div>
+
+      <!-- projetos -->
+      <div class="group" data-group="projetos">
+        <h3 class="group-title"><span class="dim">./</span>projetos</h3>
+        <div class="grid two">
+          <article class="card">
+            <div class="card-top"><span class="tag">jogo próprio</span><span class="dim">rojo · strict luau</span></div>
+            <h4>Bailão do PC</h4>
+            <p>Um baile funk de rua no Roblox, montado em volta de um paredão gigante: playlist sincronizada, luzes que batem com a música, VIP, equipes, arena, loja e muito mais. Faço o código, os mapas, os modelos e as interfaces.</p>
+            <a class="link" href="https://discord.gg/fasCPTsBHv" target="_blank" rel="noopener noreferrer">discord do jogo ↗<span class="visually-hidden"> (abre em nova aba)</span></a>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="tag">experiência profissional</span><span class="dim">unlimited → uncover studios</span></div>
+            <h4>SPORTV Land</h4>
+            <p>Experiência de futebol brasileiro no Roblox ligada à marca sportv. Contribuí com design gráfico, modelagem 3D, animações e partes da interface.</p>
+            <a class="link" href="https://www.roblox.com/pt/games/11512530631/sportvland-futebol-brasileiro" target="_blank" rel="noopener noreferrer">jogar no roblox ↗<span class="visually-hidden"> (abre em nova aba)</span></a>
+          </article>
         </div>
-      </article>
-    </section>
-
-    <section class="section lizzard" id="lizzard-bot" aria-labelledby="lizzard-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">04 / PROJETO PRÓPRIO</p><h2 id="lizzard-title">Lizzard BOT<span class="accent">.</span></h2></div>
-        <p class="muted">Um bot de Discord feito para uma comunidade de áudio.</p>
       </div>
 
-      <article class="window lizzard-card">
-        <div class="titlebar" aria-hidden="true"><span>lizzard_bot.js</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-        <div class="lizzard-banner">
-          <img src="assets/lizzard/banner.webp" alt="Banner da Lizzard Community: a palavra LIZZARD em 3D sobre um fundo em gradiente com ícones de alto-falante" width="1672" height="941" loading="lazy" decoding="async">
-          <span class="lizzard-online"><i aria-hidden="true"></i> ONLINE · DISCORD</span>
+      <!-- mapas -->
+      <div class="group" data-group="mapas">
+        <h3 class="group-title"><span class="dim">./</span>mapas</h3>
+        <article class="card wide">
+          <div class="card-top"><span class="tag">mapa</span><span class="dim">bailão do pc</span></div>
+          <h4>A rua do Bailão</h4>
+          <p>Um mapa de baile de rua com áreas pensadas para o jogador circular, se encontrar e voltar. O tutorial passa a câmera por cada uma delas:</p>
+          <ol class="tree">
+            <li><b>Paredão</b> <span class="dim">— o palco principal, com a parede de som e as luzes da festa</span></li>
+            <li><b>Bar do Serrão</b> <span class="dim">— bar e ponto de encontro</span></li>
+            <li><b>PC Style</b> <span class="dim">— loja de estilo e roupas</span></li>
+            <li><b>Área VIP</b> <span class="dim">— espaço só para quem tem VIP</span></li>
+            <li><b>Arena</b> <span class="dim">— partidas públicas e rankeadas</span></li>
+            <li><b>Estande</b> <span class="dim">— onde ficam os itens e as armas</span></li>
+            <li><b>Trabalho de Gari</b> <span class="dim">— emprego para ganhar PC$ limpando a rua</span></li>
+          </ol>
+          <p class="dim small">Ciclo de dia e noite, chuva e streaming do mapa em volta do personagem.</p>
+        </article>
+      </div>
+
+      <!-- sistemas -->
+      <div class="group" data-group="sistemas">
+        <h3 class="group-title"><span class="dim">./</span>sistemas <span class="dim small">— tudo em Luau, no Bailão do PC</span></h3>
+        <ul class="systems">
+          <li><code>LoadingScreen</code><p>Tela de carregamento própria que pré-carrega GUIs, sons, emotes e o mapa, com limites de tempo para nunca prender o jogador.</p></li>
+          <li><code>Tutorial</code><p>O Junin recebe o jogador novo, conversa numa caixa de diálogo com texto digitado e faz um tour de câmera pelo mapa.</p></li>
+          <li><code>VIP</code><p>VIP mensal (assinatura), vitalício (Game Pass) e grátis, ganho jogando, convidando amigos e no primeiro acesso.</p></li>
+          <li><code>Loja &amp; PC$</code><p>Moeda do jogo, loja com abas, presentes, inventário e hotbar.</p></li>
+          <li><code>Paredão</code><p>Playlist sincronizada entre jogadores, com detecção de batida para as luzes e efeitos.</p></li>
+          <li><code>Equipes</code><p>Criar e gerir equipes, chat de equipe, skins de equipe e rankings por semana e temporada.</p></li>
+          <li><code>Painel MOD</code><p>Voar, moonwalk, velocidade, clones, mini palco, sofá, tamanho do personagem, chuva, dia/noite e teleporte.</p></li>
+          <li><code>Montarias</code><p>Montarias compradas na loja que andam ao lado do dono, com animações de andar, correr e montar.</p></li>
+          <li><code>Combate</code><p>Armas brancas, armas de fogo, mira e arena com partidas públicas e rankeadas.</p></li>
+          <li><code>Batalha de dança</code><p>Duelo de dança para jogadores VIP.</p></li>
+          <li><code>Eventos limitados</code><p>Eventos criados no painel do jogo que são anunciados sozinhos no Discord.</p></li>
+          <li><code>Suporte &amp; logs</code><p>Pedidos de suporte e logs de cada servidor, enviados ao Discord pela Open Cloud.</p></li>
+          <li><code>Emotes &amp; chat</code><p>Emotes, balões de chat com "digitando" e figurinhas, cores de nick e auras.</p></li>
+          <li><code>Ragdoll &amp; sprint</code><p>Ragdoll, correr com Shift, andar devagar com Alt e botões para celular.</p></li>
+        </ul>
+      </div>
+
+      <!-- modelagem -->
+      <div class="group" data-group="modelagem">
+        <h3 class="group-title"><span class="dim">./</span>modelagem</h3>
+        <div class="grid three">
+          <article class="card">
+            <div class="card-top"><span class="tag">blender</span><span class="dim">.fbx</span></div>
+            <h4>Paredão</h4>
+            <p>A parede de som do Bailão: colunas, telas, faixas, rodas e estrutura de metal, com texturas feitas para ela.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="tag">blender</span><span class="dim">.fbx</span></div>
+            <h4>Salgados</h4>
+            <p>Props de comida para o bar e para a loja do jogo.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="tag">blender</span><span class="dim">sportv land</span></div>
+            <h4>Modelos &amp; animações</h4>
+            <p>Modelagem 3D e animações feitas para a SPORTV Land.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- interfaces -->
+      <div class="group" data-group="interfaces">
+        <h3 class="group-title"><span class="dim">./</span>interfaces</h3>
+        <div class="grid two">
+          <article class="card">
+            <div class="card-top"><span class="tag">gui</span><span class="dim">bailão do pc</span></div>
+            <h4>Interface do Bailão</h4>
+            <p>Menu, loja, painel VIP, painel MOD, inventário, perfil, notificações, configurações e o diálogo do tutorial. Também faço os ícones, badges, emojis e as artes das recompensas.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="tag">gui</span><span class="dim">sportv land</span></div>
+            <h4>Partes da interface</h4>
+            <p>Telas e elementos de interface feitos para a SPORTV Land.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOTS ============ -->
+    <section class="view" id="bots" data-view="bots" aria-labelledby="bots-title">
+      <header class="view-head">
+        <p class="prompt"><span class="ps1">skidzz@portfolio:~$</span> cd bots &amp;&amp; ls</p>
+        <h2 id="bots-title">bots/</h2>
+        <p class="dim">Bots de Discord em JavaScript (Node.js e discord.js v14), hospedados na Discloud.</p>
+      </header>
+
+      <!-- Junin BOT -->
+      <article class="bot" aria-labelledby="junin-title">
+        <div class="bot-head">
+          <div>
+            <p class="dim small">./junin-bot <span class="online">● online</span></p>
+            <h3 id="junin-title">Junin BOT</h3>
+            <p>O bot do servidor do <b>Bailão do PC</b>. Liga o Discord ao jogo: verifica contas do Roblox, mostra quem está jogando, traz os logs e o suporte de dentro do jogo e cuida da comunidade.</p>
+          </div>
+          <a class="btn" href="https://discord.gg/fasCPTsBHv" target="_blank" rel="noopener noreferrer">entrar no servidor ↗<span class="visually-hidden"> (abre em nova aba)</span></a>
         </div>
 
-        <div class="lizzard-grid">
-          <div class="lizzard-intro">
-            <div class="lizzard-identity">
-              <img class="lizzard-logo" src="assets/lizzard/logo.webp" alt="Logo do Lizzard BOT: um lagarto em gradiente rosa, laranja e amarelo" width="1143" height="1143" loading="lazy" decoding="async">
-              <div>
-                <span class="experience-label">BOT / DISCORD.JS</span>
-                <h3 class="lizzard-name">Lizzard BOT</h3>
-                <p class="experience-subtitle">O bot oficial da Lizzard Community.</p>
-              </div>
+        <div class="term">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>/help — Junin BOT</span></div>
+          <div class="term-body cols">
+            <div class="cmd-group">
+              <h4>geral</h4>
+              <ul>
+                <li><code>/verificar</code> vincula a conta do Roblox e libera os cargos</li>
+                <li><code>/atualizar</code> sincroniza os cargos com o grupo do Roblox</li>
+                <li><code>/roblox</code> perfil do Roblox e estatísticas no jogo</li>
+                <li><code>/perfil</code> nível, PC$, likes, equipe e VIP</li>
+                <li><code>/servidores</code> servidores abertos e jogadores online agora</li>
+                <li><code>/evento info</code> evento limitado que está rolando</li>
+                <li><code>/sugerir</code> · <code>/reportar</code> sugestões e bugs do jogo</li>
+                <li><code>/help</code> · <code>/ping</code></li>
+              </ul>
             </div>
-            <h4>O propósito</h4>
-            <p>A Lizzard Community reúne pessoas que criam e editam áudios. Antes do bot, cada áudio passava por um editor à mão: ajustar tom e velocidade, subir o volume, colar a vinheta da comunidade e exportar no formato certo.</p>
-            <p>O Lizzard BOT faz isso dentro do próprio Discord. O membro envia o arquivo com um comando e, em segundos, recebe um MP3 pronto, com a identidade da comunidade e sem precisar sair do chat.</p>
-            <dl class="lizzard-stats">
-              <div><dt>3</dt><dd>predefinições de áudio</dd></div>
-              <div><dt>7 min</dt><dd>duração máxima</dd></div>
-              <div><dt>20 MB</dt><dd>por arquivo</dd></div>
-              <div><dt>4/dia</dt><dd>usos grátis</dd></div>
-            </dl>
-          </div>
-
-          <div class="lizzard-features">
-            <h4>O que ele faz</h4>
-            <ul class="lizzard-list">
-              <li>
-                <code>/bypass</code>
-                <p>Processa o áudio enviado (MP3, OGG ou WAV): muda tom e velocidade, aplica ganho com limitador contra distorção e junta abertura, <em>lizzardtag</em> e encerramento. Tem opções de loudness, pitch (±12 semitons) e intro própria para Audio Makers, Staff e Boosters. Se o arquivo passar do limite, corta o áudio do usuário, nunca o encerramento.</p>
-              </li>
-              <li>
-                <code>/download</code>
-                <p>Baixa músicas em MP3 a partir de um link. Aceita SoundCloud, e links do YouTube e do Spotify são procurados no SoundCloud, comparando título e duração.</p>
-              </li>
-              <li>
-                <code>/tokens</code>
-                <p>Sistema de uso justo: 4 usos grátis por dia e 1 token extra a cada 2 pessoas convidadas. Staff e Boosters têm uso ilimitado, e um uso que falha é devolvido.</p>
-              </li>
-              <li>
-                <code>servidor</code>
-                <p>Mensagens de entrada e saída com banner, cargo Membro automático, comandos restritos ao canal certo e aviso de online/offline no #bot-status com um banner ASCII em gradiente.</p>
-              </li>
-            </ul>
-            <h4>Feito com</h4>
-            <ul class="experience-contributions lizzard-stack">
-              <li>JavaScript</li>
-              <li>Node.js</li>
-              <li>discord.js v14</li>
-              <li>FFmpeg</li>
-              <li>yt-dlp</li>
-              <li>Discloud</li>
-            </ul>
+            <div class="cmd-group">
+              <h4>pcgram</h4>
+              <ul>
+                <li><code>/pcgram postar</code> um "Instagram" dentro do servidor, com curtidas e comentários</li>
+                <li><code>/pcgram perfil</code> · <code>/pcgram bio</code></li>
+              </ul>
+              <h4>equipes</h4>
+              <ul>
+                <li><code>/equipe info</code> · <code>/equipe minha</code></li>
+                <li><code>/equipe ranking</code> top 10 equipes da semana</li>
+                <li><code>/recrutamento</code> donos de equipe publicam recrutamento com banner</li>
+              </ul>
+            </div>
+            <div class="cmd-group">
+              <h4>moderação</h4>
+              <ul>
+                <li><code>/ban</code> <code>/unban</code> <code>/kick</code> <code>/mute</code> <code>/unmute</code></li>
+                <li><code>/purge</code> <code>/lock</code> <code>/unlock</code></li>
+                <li><code>/logs</code> logs de um membro no Discord</li>
+                <li><code>/logsjogo</code> logs de um jogador dentro do jogo</li>
+              </ul>
+            </div>
+            <div class="cmd-group">
+              <h4>comunidade &amp; dev</h4>
+              <ul>
+                <li><code>/aviso</code> aviso com imagem ou vídeo</li>
+                <li><code>/avisoglobal</code> aviso em todos os servidores do jogo</li>
+                <li><code>/evento criar</code> cria um evento limitado no jogo</li>
+                <li><code>/sorteio</code> sorteios (afiliados gerem os seus)</li>
+                <li><code>/parceria</code> · <code>/spoiler</code> · <code>/atualizacao</code></li>
+                <li><code>/social</code> avisa vídeos novos do YouTube e TikTok</li>
+                <li><code>/formulario</code> · <code>/role</code></li>
+              </ul>
+            </div>
           </div>
         </div>
+
+        <h4 class="sub">sistemas automáticos</h4>
+        <ul class="systems">
+          <li><code>jogo ↔ discord</code><p>Suporte feito dentro do jogo vira tópico no Discord, e a resposta da staff volta para o jogador.</p></li>
+          <li><code>logs do jogo</code><p>Tudo o que acontece em cada servidor chega ao #logs-ingame, agrupado por servidor.</p></li>
+          <li><code>partidas</code><p>Partidas da arena ao vivo, com botão para entrar no servidor da partida.</p></li>
+          <li><code>rankings</code><p>Top likes, horas, consumidores, ricassos, equipes, arena e XP, desenhados como imagem com pódio.</p></li>
+          <li><code>eventos</code><p>Eventos limitados criados no jogo são anunciados e viram eventos do servidor.</p></li>
+          <li><code>presença</code><p>O status do bot mostra quantas pessoas estão jogando agora.</p></li>
+          <li><code>tickets</code><p>Tickets de suporte por mensagem direta, com notas internas da staff.</p></li>
+          <li><code>anti-convite</code><p>Apaga convites de outros servidores e registra no #logs.</p></li>
+          <li><code>convites</code><p>Mostra quem convidou quem, mesmo com convites de uso único.</p></li>
+          <li><code>formulários</code><p>Formulário de staff em 3 etapas e registro com idade, plataforma e cor do nome.</p></li>
+          <li><code>redes</code><p>Posts novos do Threads, YouTube e TikTok anunciados sozinhos.</p></li>
+          <li><code>entrada &amp; saída</code><p>Boas-vindas, despedida, lembrete de verificação e aviso de bot online/offline.</p></li>
+        </ul>
+      </article>
+
+      <!-- Lizzard BOT -->
+      <article class="bot" aria-labelledby="lizzard-title">
+        <div class="bot-head">
+          <div class="bot-id">
+            <img src="assets/lizzard/logo.webp" alt="Logo do Lizzard BOT: um lagarto em gradiente" width="1143" height="1143" loading="lazy" decoding="async">
+            <div>
+              <p class="dim small">./lizzard-bot <span class="online">● online</span></p>
+              <h3 id="lizzard-title">Lizzard BOT</h3>
+              <p>O bot da <b>Lizzard Community</b>, servidor de audio makers do Roblox. Faz no próprio Discord o que antes era feito à mão num editor de áudio.</p>
+            </div>
+          </div>
+          <a class="btn" href="https://discord.gg/ypxGYdFyJq" target="_blank" rel="noopener noreferrer">entrar no servidor ↗<span class="visually-hidden"> (abre em nova aba)</span></a>
+        </div>
+
+        <div class="term">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>/help — Lizzard BOT</span></div>
+          <div class="term-body cols">
+            <div class="cmd-group">
+              <h4>áudio</h4>
+              <ul>
+                <li><code>/bypass</code> recebe MP3, OGG ou WAV e devolve pronto: tom, velocidade, ganho com limitador, abertura, <em>lizzardtag</em> e encerramento. Loudness, pitch ±12 semitons, saída MP3 ou OGG e intro própria para Audio Makers, Staff e Boosters</li>
+                <li><code>/download</code> baixa música em MP3 de links do YouTube, SoundCloud ou Spotify</li>
+                <li><code>/tts</code> transforma texto em áudio, em várias línguas e velocidades</li>
+              </ul>
+            </div>
+            <div class="cmd-group">
+              <h4>tokens</h4>
+              <ul>
+                <li><code>/tokens</code> 4 usos grátis por dia e +1 token a cada 2 convidados; staff e boosters são ilimitados, e um uso que falha é devolvido</li>
+                <li><code>/dartokens</code> staff dá ou tira tokens bônus</li>
+              </ul>
+              <h4>staff &amp; geral</h4>
+              <ul>
+                <li><code>/embed</code> envia uma embed personalizada num canal</li>
+                <li><code>/help</code> · <code>/ping</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <dl class="stats small-stats">
+          <div><dt>3</dt><dd>predefinições de áudio</dd></div>
+          <div><dt>7 min</dt><dd>duração máxima</dd></div>
+          <div><dt>20 MB</dt><dd>por arquivo</dd></div>
+          <div><dt>4/dia</dt><dd>usos grátis</dd></div>
+        </dl>
+
+        <h4 class="sub">sistemas automáticos</h4>
+        <ul class="systems">
+          <li><code>loja</code><p>Painel de produto com menu, carrinho num tópico privado, pagamento por Pix (QR code e copia e cola) ou cartão, entrega e feedback.</p></li>
+          <li><code>tickets</code><p>Atendimento estilo modmail: o membro fala por DM e a staff responde no tópico.</p></li>
+          <li><code>boas-vindas</code><p>Entrada e saída com banner e cargo Membro automático.</p></li>
+          <li><code>status</code><p>Aviso de online e offline no #bot-status com um banner ASCII em gradiente.</p></li>
+          <li><code>canais certos</code><p>Cada comando só funciona no canal dele.</p></li>
+        </ul>
+        <p class="dim small">stack: javascript · node.js · discord.js v14 · ffmpeg · yt-dlp · discloud</p>
       </article>
     </section>
 
-    <section class="section explorations" id="exploracoes">
-      <div class="section-heading">
-        <div><p class="eyebrow">05 / UNIVERSO VISUAL</p><h2>Um pouco de cada mundo<span class="accent">.</span></h2></div>
-        <span class="concept-note">ESTUDOS VISUAIS CONCEITUAIS</span>
+    <!-- ============ AVATAR ============ -->
+    <section class="view" id="avatar" data-view="avatar" aria-labelledby="avatar-title">
+      <header class="view-head">
+        <p class="prompt"><span class="ps1">skidzz@portfolio:~$</span> open roblox://users/3967413576</p>
+        <h2 id="avatar-title">avatar/</h2>
+      </header>
+      <div class="avatar">
+        <figure class="avatar-img">
+          <img src="assets/skidzz/avatar.webp" alt="Avatar de SKIDZZ no Roblox tirando uma selfie na praia, com colete tático, óculos e chinelo" width="1000" height="1000" loading="lazy" decoding="async">
+        </figure>
+        <div class="avatar-info">
+          <pre class="kv" aria-label="Informações do perfil"><span class="dim">user    </span> SKIDZZ
+<span class="dim">id      </span> 3967413576
+<span class="dim">fit     </span> colete tático, óculos, chinelo
+<span class="dim">status  </span> <span class="online">● criando algo no studio</span></pre>
+          <p>Me adicione, veja meus jogos e grupos, ou me chame para jogar.</p>
+          <a class="btn big" href="https://www.roblox.com/pt/users/3967413576/profile" target="_blank" rel="noopener noreferrer">abrir perfil no roblox ↗<span class="visually-hidden"> (abre em nova aba)</span></a>
+        </div>
       </div>
-      <div class="filters" role="group" aria-label="Filtrar explorações">
-        <button class="active" type="button" data-filter="all" aria-pressed="true">Tudo <span>04</span></button>
-        <button type="button" data-filter="3d" aria-pressed="false">Blender</button>
-        <button type="button" data-filter="graphic" aria-pressed="false">Design gráfico</button>
-        <button type="button" data-filter="game" aria-pressed="false">Game design</button>
-        <button type="button" data-filter="ui" aria-pressed="false">Interfaces</button>
-      </div>
-      <div class="project-grid">
-        <article class="window project-card" data-category="3d">
-          <div class="titlebar" aria-hidden="true"><span>form_study_001</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="project-image sculpture" aria-hidden="true"><div class="sculpture-ring"></div><span class="image-kicker">FORM STUDY / 001</span><span class="image-footer">EXPLORANDO DIMENSÕES</span></div>
-          <div class="project-meta"><div><h3>Forma & dimensão</h3><p>Conceito visual · Modelagem 3D</p></div><span aria-hidden="true">↗</span></div>
-        </article>
-        <article class="window project-card" data-category="graphic">
-          <div class="titlebar" aria-hidden="true"><span>type_experiment_002</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="project-image graphic" aria-hidden="true"><span class="image-kicker">TYPE EXPERIMENT / 002</span><div class="poster-type">MAKE<br><em>IT</em><br>LOUD<span>✦</span></div><span class="image-footer">COR. FORMA. ATITUDE.</span></div>
-          <div class="project-meta"><div><h3>Identidade em movimento</h3><p>Estudo tipográfico · Design gráfico</p></div><span aria-hidden="true">↗</span></div>
-        </article>
-        <article class="window project-card" data-category="game">
-          <div class="titlebar" aria-hidden="true"><span>world_concept_003</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="project-image game" aria-hidden="true"><span class="image-kicker">WORLD CONCEPT / 003</span><div class="island"><i class="block b1"></i><i class="block b2"></i><i class="block b3"></i><i class="block b4"></i><i class="block b5"></i></div><span class="image-footer">UM MUNDO DE POSSIBILIDADES</span></div>
-          <div class="project-meta"><div><h3>Novos universos</h3><p>Conceito de cenário · Roblox</p></div><span aria-hidden="true">↗</span></div>
-        </article>
-        <article class="window project-card" data-category="ui">
-          <div class="titlebar" aria-hidden="true"><span>interface_concept_004</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-          <div class="project-image interface" aria-hidden="true"><span class="image-kicker">INTERFACE CONCEPT / 004</span><div class="ui-mock"><div class="ui-top"><span>INVENTÁRIO</span><span>×</span></div><div class="ui-tabs"><span class="selected">ITENS</span><span>EQUIPAMENTOS</span><span>EXTRAS</span></div><div class="ui-items"><div>⚔<small>ESPADA</small></div><div>◇<small>CRISTAL</small></div><div>✦<small>ESTRELA</small></div></div><div class="ui-bottom"><span>◈ 2.450</span><span>EQUIPAR ↗</span></div></div><span class="image-footer">CADA INTERAÇÃO IMPORTA</span></div>
-          <div class="project-meta"><div><h3>Design que conecta</h3><p>Estudo de interface · Roblox UI</p></div><span aria-hidden="true">↗</span></div>
-        </article>
-      </div>
-      <p class="gallery-note">Composições ilustrativas feitas para este portfólio. Projetos reais podem ser adicionados aqui.</p>
     </section>
 
-    <section class="contact section" id="contato">
-      <div class="contact-panel">
-        <span class="sparkle c1" aria-hidden="true">✦</span>
-        <span class="sparkle c2" aria-hidden="true">✧</span>
-        <span class="sparkle c3" aria-hidden="true">✦</span>
-        <p class="eyebrow">06 / PRÓXIMA IDEIA</p>
-        <h2><span class="chrome">Vamos criar<br>algo</span> <span class="outline">memorável?</span></h2>
-        <div class="contact-bottom">
-          <p>Modelagem, identidade, jogos ou interfaces.<br>O próximo universo começa com uma ideia.</p>
-          <a class="button" href="#habilidades">Conheça minhas habilidades <span aria-hidden="true">↗</span></a>
+    <!-- ============ CONTATO ============ -->
+    <section class="view" id="contato" data-view="contato" aria-labelledby="contato-title">
+      <header class="view-head">
+        <p class="prompt"><span class="ps1">skidzz@portfolio:~$</span> cd contato &amp;&amp; ls</p>
+        <h2 id="contato-title">contato/</h2>
+        <p class="dim">Prefere conversar? O Discord é o jeito mais rápido. Para propostas, use o email.</p>
+      </header>
+
+      <div class="contact-tabs" role="tablist" aria-label="Forma de contato">
+        <button type="button" role="tab" id="tab-discord" aria-controls="panel-discord" aria-selected="true">discord</button>
+        <button type="button" role="tab" id="tab-email" aria-controls="panel-email" aria-selected="false" tabindex="-1">email</button>
+      </div>
+
+      <div class="contact-panel" role="tabpanel" id="panel-discord" aria-labelledby="tab-discord">
+        <div class="user-line">
+          <span class="dim">user</span>
+          <code class="handle">therealskidzz</code>
+          <button type="button" class="btn ghost" data-copy="therealskidzz">copiar</button>
         </div>
+
+        <ul class="servers">
+          <li>
+            <a href="https://discord.gg/SNQgYRFyDh" target="_blank" rel="noopener noreferrer">
+              <span class="srv-name">𝚂𝙺𝙸𝙳𝚉𝚉 𝙶𝙰𝙽𝙶</span>
+              <span class="dim">servidor principal, para contato direto</span>
+              <span class="srv-go" aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://discord.gg/fasCPTsBHv" target="_blank" rel="noopener noreferrer">
+              <span class="srv-name">Bailão do PC</span>
+              <span class="dim">servidor do meu jogo do Roblox</span>
+              <span class="srv-go" aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://discord.gg/vzVUMpz5Mn" target="_blank" rel="noopener noreferrer">
+              <span class="srv-name">Brasil Roblox Devs</span>
+              <span class="dim">para desenvolvedores de Roblox Studio</span>
+              <span class="srv-go" aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://discord.gg/ypxGYdFyJq" target="_blank" rel="noopener noreferrer">
+              <span class="srv-name">Lizzard Community</span>
+              <span class="dim">audio makers do Roblox</span>
+              <span class="srv-go" aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-panel" role="tabpanel" id="panel-email" aria-labelledby="tab-email" hidden>
+        <form class="mail" id="mail-form" novalidate>
+          <p class="dim small">O formulário abre o seu app de email com a mensagem pronta. Nada é enviado por este site.</p>
+          <label for="mail-name">nome <span class="dim">(ou nick)</span></label>
+          <input id="mail-name" name="name" type="text" autocomplete="nickname" required maxlength="80">
+          <label for="mail-subject">assunto</label>
+          <select id="mail-subject" name="subject">
+            <option>Proposta de trabalho</option>
+            <option>Comissão (mapa, sistema ou modelo)</option>
+            <option>Bot para Discord</option>
+            <option>Parceria</option>
+            <option>Outro assunto</option>
+          </select>
+          <label for="mail-body">mensagem</label>
+          <textarea id="mail-body" name="body" rows="7" required maxlength="3000"></textarea>
+          <p class="form-error" id="mail-error" role="alert" hidden></p>
+          <div class="mail-actions">
+            <button type="submit" class="btn">abrir no email ↗</button>
+            <span class="dim small">para: <span class="mail-addr" data-u="leandrofrangao1904" data-d="gmail.com">leandrofrangao1904 [at] gmail.com</span></span>
+            <button type="button" class="btn ghost" data-copy-mail>copiar email</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <a class="logo" href="#inicio">skidrow<span>®</span></a>
-    <p>© <span id="year">2026</span> Skidrow. Criado para explorar.</p>
-    <a href="#inicio">DE VOLTA AO TOPO ↑</a>
+  <footer class="foot">
+    <span>© <span id="year">2026</span> SKIDZZ</span>
+    <span class="dim">feito à mão, linha por linha</span>
+    <span class="status" aria-live="polite" id="status"></span>
   </footer>
 </body>
 </html>

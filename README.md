@@ -1,21 +1,24 @@
-# Portfólio — Skidrow
+# Portfólio — SKIDZZ
 
-Portfólio responsivo em HTML, CSS e JavaScript puro, em português, com habilidades em Blender, design gráfico, game design e interfaces para Roblox.
+Portfólio em HTML, CSS e JavaScript puro, em português, com estética de terminal e quatro temas
+(branco, cinza, escuro azulado e escuro cinzento).
+
+Abas: início, roblox (projetos, mapas, sistemas, modelagem, interfaces), bots (Junin BOT e Lizzard BOT),
+avatar (link para o perfil do Roblox) e contato (Discord, servidores e email).
 
 ## Executar
 
 Abra `index.html` no navegador ou, nesta pasta, execute:
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0
+python -m http.server 3000
 ```
 
-Não precisa de instalação de dependências nem de build. As fontes do Google Fonts são opcionais; há fontes locais de fallback.
+Não precisa de instalação nem de build.
 
 ## Personalizar
 
-- Edite os textos e as seções em `index.html`.
-- Ajuste cores e layout em `style.css`.
-- Os filtros e o menu mobile estão em `script.js`.
-- As quatro imagens da galeria são composições ilustrativas em CSS, não projetos reais. Substitua por imagens e descrições dos seus trabalhos quando estiverem disponíveis.
-- A seção final pode receber seus links de contato quando você quiser adicioná-los.
+- Textos e seções: `index.html`. Cada aba é uma `<section data-view="...">`.
+- Cores dos temas: o topo de `style.css` (`[data-theme='...']`).
+- Abas, temas, filtros e o formulário de email: `script.js`. O email é montado pelo script para não ficar
+  inteiro no HTML; o formulário só abre o app de email da pessoa, nada é enviado pelo site.
