@@ -41,23 +41,6 @@ themeButtons.forEach((button, i) => {
   });
 });
 
-/* ---------- efeito de digitação no "whoami" ---------- */
-let typed = false;
-function typeOnce() {
-  if (typed) return;
-  typed = true;
-  const el = document.querySelector('.typed');
-  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const text = el.dataset.type;
-  el.textContent = '';
-  let n = 0;
-  const tick = () => {
-    el.textContent = text.slice(0, ++n);
-    if (n < text.length) setTimeout(tick, 90 + Math.random() * 70);
-  };
-  setTimeout(tick, 350);
-}
-
 /* ---------- abas (uma "tela" por vez) ---------- */
 const views = [...document.querySelectorAll('[data-view]')];
 const tabLinks = [...document.querySelectorAll('[data-tab]')];
@@ -71,18 +54,18 @@ function showView(id, focus) {
   });
   document.title = view.dataset.view === 'inicio'
     ? 'SKIDZZ — Roblox dev & bots'
-    : `~/${view.dataset.view} — SKIDZZ`;
+    : `${view.querySelector('h2').textContent} — SKIDZZ`;
   if (focus) {
     window.scrollTo(0, 0);
     const heading = view.querySelector('h1, h2');
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
-  if (view.dataset.view === 'inicio') typeOnce();
 }
 
 function route(focus) {
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id = decodeURIComponent(location.hash.slice(1));
+  if (id === 'avatar') id = 'roblox'; // a antiga aba do avatar agora fica em Roblox
   // um link interno (ex.: #conteudo) não troca de tela
   if (id && !views.some(v => v.dataset.view === id)) {
     if (!views.some(v => v.classList.contains('active'))) showView('inicio', false);
@@ -136,9 +119,9 @@ mailEl.textContent = EMAIL;
 async function copy(text, label) {
   try {
     await navigator.clipboard.writeText(text);
-    flash(`✓ ${label} copiado`);
+    flash(`✓ Copiado: ${label}`);
   } catch (e) {
-    flash(`copie à mão: ${text}`);
+    flash(`Copie à mão: ${text}`);
   }
 }
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy, b.dataset.copy)));
@@ -153,7 +136,7 @@ form.addEventListener('submit', event => {
   const missing = [name, body].filter(f => !f.value.trim());
   [name, body].forEach(f => f.setAttribute('aria-invalid', String(missing.includes(f))));
   if (missing.length) {
-    errorEl.textContent = 'erro: preencha o nome e a mensagem.';
+    errorEl.textContent = 'Preencha o seu nome e a mensagem.';
     errorEl.hidden = false;
     missing[0].focus();
     return;
@@ -162,7 +145,7 @@ form.addEventListener('submit', event => {
   const subject = `[Portfólio] ${form.elements.subject.value} — ${name.value.trim()}`;
   const text = `${body.value.trim()}\n\n— ${name.value.trim()}`;
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-  flash('abrindo o seu app de email…');
+  flash('Abrindo o seu app de email…');
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();

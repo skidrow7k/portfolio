@@ -3,8 +3,8 @@
 Portfólio em HTML, CSS e JavaScript puro, em português, com estética de terminal e quatro temas
 (branco, cinza, escuro azulado e escuro cinzento).
 
-Abas: início, roblox (projetos, mapas, sistemas, modelagem, interfaces), bots (Junin BOT e Lizzard BOT),
-avatar (link para o perfil do Roblox) e contato (Discord, servidores e email).
+Abas: Início, Roblox (perfil do Roblox, projetos, mapas, sistemas, modelagem, interfaces), Bots (Junin BOT e
+Lizzard BOT) e Contato (Discord, servidores e email).
 
 ## Executar
 
