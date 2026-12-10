@@ -9,6 +9,9 @@ function flash(message) {
   statusTimer = setTimeout(() => { statusEl.textContent = ''; }, 2600);
 }
 
+// traduz textos criados aqui no script (ver i18n.js)
+const t = text => (window.i18n ? window.i18n.t(text) : text);
+
 /* ---------- temas ---------- */
 const THEME_COLORS = { branco: '#f5f5f3', cinza: '#c9c9c5', azulado: '#0b1019', cinzento: '#141414' };
 const themeButtons = [...document.querySelectorAll('[data-theme-pick]')];
@@ -74,6 +77,7 @@ function route(focus) {
   showView(id || 'inicio', focus);
 }
 window.addEventListener('hashchange', () => route(true));
+document.addEventListener('langchange', () => route(false)); // atualiza o título da aba no novo idioma
 route(false);
 // cada aba é uma tela: ao abrir a página, começa do topo (não pula até a seção)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -119,9 +123,9 @@ mailEl.textContent = EMAIL;
 async function copy(text, label) {
   try {
     await navigator.clipboard.writeText(text);
-    flash(`✓ Copiado: ${label}`);
+    flash(`${t('✓ Copiado:')} ${label}`);
   } catch (e) {
-    flash(`Copie à mão: ${text}`);
+    flash(`${t('Copie à mão:')} ${text}`);
   }
 }
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy, b.dataset.copy)));
@@ -136,7 +140,7 @@ form.addEventListener('submit', event => {
   const missing = [name, body].filter(f => !f.value.trim());
   [name, body].forEach(f => f.setAttribute('aria-invalid', String(missing.includes(f))));
   if (missing.length) {
-    errorEl.textContent = 'Preencha o seu nome e a mensagem.';
+    errorEl.textContent = t('Preencha o seu nome e a mensagem.');
     errorEl.hidden = false;
     missing[0].focus();
     return;
@@ -145,7 +149,7 @@ form.addEventListener('submit', event => {
   const subject = `[Portfólio] ${form.elements.subject.value} — ${name.value.trim()}`;
   const text = `${body.value.trim()}\n\n— ${name.value.trim()}`;
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-  flash('Abrindo o seu app de email…');
+  flash(t('Abrindo o seu app de email…'));
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();

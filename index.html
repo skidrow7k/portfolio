@@ -17,12 +17,27 @@
       }
       document.documentElement.dataset.theme = saved;
       document.documentElement.classList.add('js');
+
+      // idioma: o salvo, senão o do navegador (pt, es; o resto vê em inglês)
+      var lang = null;
+      try { lang = localStorage.getItem('skidzz-lang'); } catch (e) {}
+      if (['pt', 'en', 'es'].indexOf(lang) === -1) {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'pt';
+        lang = /^pt/i.test(nav) ? 'pt' : /^es/i.test(nav) ? 'es' : 'en';
+      }
+      document.documentElement.dataset.lang = lang;
+      if (lang !== 'pt') {
+        // esconde a página até a tradução entrar, para não piscar em português
+        document.documentElement.classList.add('i18n-pending');
+        setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 2000);
+      }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=UnifrakturMaguntia&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -40,11 +55,18 @@
       <a href="#contato" data-tab="contato">Contato</a>
     </nav>
 
+    <div class="bar-tools">
+    <div class="langs" role="group" aria-label="Idioma" data-no-i18n>
+      <button type="button" data-lang-pick="pt" aria-pressed="true" lang="pt-BR" title="Português">PT</button>
+      <button type="button" data-lang-pick="en" aria-pressed="false" lang="en" title="English">EN</button>
+      <button type="button" data-lang-pick="es" aria-pressed="false" lang="es" title="Español">ES</button>
+    </div>
     <div class="themes" role="radiogroup" aria-label="Tema">
       <button type="button" role="radio" data-theme-pick="branco" aria-checked="false" title="Branco"><span class="sw sw-branco"></span><span class="visually-hidden">Branco</span></button>
       <button type="button" role="radio" data-theme-pick="cinza" aria-checked="false" title="Cinza"><span class="sw sw-cinza"></span><span class="visually-hidden">Cinza</span></button>
       <button type="button" role="radio" data-theme-pick="azulado" aria-checked="false" title="Escuro azulado"><span class="sw sw-azulado"></span><span class="visually-hidden">Escuro azulado</span></button>
       <button type="button" role="radio" data-theme-pick="cinzento" aria-checked="false" title="Escuro cinzento"><span class="sw sw-cinzento"></span><span class="visually-hidden">Escuro cinzento</span></button>
+    </div>
     </div>
   </header>
 
@@ -352,7 +374,7 @@
             <div>
               <p class="small"><span class="online">● Online</span> · Lizzard Community</p>
               <h3 id="lizzard-title">Lizzard BOT</h3>
-              <p>O bot da <b>Lizzard Community</b>, servidor de Para quem cria áudios para o Roblox. Faz no próprio Discord o que antes era feito à mão num editor de áudio.</p>
+              <p>O bot da <b>Lizzard Community</b>, servidor para quem cria áudios para o Roblox. Faz no próprio Discord o que antes era feito à mão num editor de áudio.</p>
             </div>
           </div>
           <a class="btn" href="https://discord.gg/ypxGYdFyJq" target="_blank" rel="noopener noreferrer">Entrar no servidor ↗<span class="visually-hidden"> (abre em nova aba)</span></a>
