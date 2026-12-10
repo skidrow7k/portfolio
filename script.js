@@ -90,6 +90,21 @@ filterButtons.forEach(button => {
   });
 });
 
+/* ---------- player do YouTube (só carrega no clique) ---------- */
+document.querySelectorAll('.video[data-yt]').forEach(box => {
+  const play = box.querySelector('.video-play');
+  play.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&modestbranding=1`;
+    iframe.title = play.getAttribute('aria-label').replace('Reproduzir vídeo: ', '');
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    play.replaceWith(iframe);
+    iframe.focus();
+  });
+});
+
 /* ---------- abas de contato (discord / email) ---------- */
 const contactTabs = [...document.querySelectorAll('.contact-tabs [role="tab"]')];
 function selectContactTab(tab) {
